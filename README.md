@@ -1,42 +1,37 @@
-# Fashion MNIST Classifier
+# Fashion MNIST classifier
 
-Ce projet est une application de classification d’images d’articles de mode à l’aide d’un réseau de neurones artificiels (ANN) entraîné sur le dataset **Fashion MNIST**.  
-L’interface utilisateur a été développée avec **Streamlit** pour une démonstration interactive.
+A small neural network that looks at a 28 by 28 picture of a piece of clothing and says which of ten classes it is.
 
----
+![Pick an item from the rail and see what the network thinks](docs/screenshots/classifier.png)
 
-## Aperçu
+**Made with** Python, TensorFlow and Keras, Streamlit and Plotly.
 
-![Interface de l'application](Fashion.png)
+## Try it
 
----
+- **Demo page:** download the repository and open `demo/index.html` in a browser. There is nothing to install. It shows eight test pictures with the saved outputs of the trained model.
+- **Full app,** where you upload your own picture:
+  ```bash
+  pip install -r requirements.txt
+  streamlit run streamlit_app.py
+  ```
 
-##  Fonctionnalités
+## The model
 
--  Upload d’une image 28x28 (format PNG/JPG)
--  Prédiction de la classe (Shirt, Sneaker, Coat, etc.)
--  Affichage des probabilités de toutes les classes
--  Interface moderne en thème sombre
+| | |
+|---|---|
+| Layers | 784 inputs, 256 and 128 neurons with ReLU, 10 outputs with softmax |
+| Training | 10,000 pictures, 10 epochs, SGD |
+| Validation accuracy | 85.2% |
+| Accuracy on the 10,000 test pictures | 84.1% |
 
----
+Shirts, pullovers and coats are the hardest to tell apart at this size. A convolutional network and the full 60,000 training pictures would be the next step.
 
-##  Modèle
+## Where things are
 
-- Réseau de neurones avec Keras/TensorFlow
-- Fonction d’activation : ReLU & Softmax
-- Entraînement sur le dataset Fashion-MNIST
-- Courbes de loss/accuracy traquées à chaque epoch
-
----
-
-##  Lancer l'application
-
-```bash
-git clone https://github.com/eyaguirat10/deep-learning-fashion-mnist.git
-cd deep-learning-fashion-mnist
-python -m venv venv
-source venv/bin/activate  # sous Linux/macOS
-venv\Scripts\activate     # sous Windows
-
-pip install -r requirements.txt
-streamlit run app.py
+| File | What it is |
+|---|---|
+| `Eya_Guirat_H1_ANN.ipynb` | Training, step by step |
+| `model.h5` | The trained model |
+| `scaler.npz` | Mean and scale of the training pictures, used by the app |
+| `streamlit_app.py` | The app |
+| `demo/index.html` | The demo page |

@@ -113,10 +113,9 @@ with col2:
         # Preprocess image
         img_array = np.array(img).reshape(1, -1).astype(float)
         
-        # Standardize
-        from sklearn.preprocessing import StandardScaler
-        scaler = StandardScaler()
-        img_array = scaler.fit_transform(img_array)
+        # Standardize with the mean and scale of the training images
+        scaler = np.load("scaler.npz")
+        img_array = (img_array - scaler["mean"]) / scaler["scale"]
         
         # Make prediction
         with st.spinner("🔍 Analyzing image..."):
